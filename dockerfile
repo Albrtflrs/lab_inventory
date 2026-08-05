@@ -23,7 +23,7 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # ─── Set working directory ────────────────────────────────────────────
 WORKDIR /var/www/html
 
-# ─── Copy application files (excluding .dockerignore) ────────────────
+# ─── Copy application files ──────────────────────────────────────────
 COPY . .
 
 # ─── Install PHP dependencies ────────────────────────────────────────
@@ -33,12 +33,12 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction
 RUN npm install --legacy-peer-deps
 RUN npm run build
 
-# ─── Set permissions for Laravel storage and cache ──────────────────
-RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
-RUN chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
+# ─── Create required directories and set permissions ────────────────
+RUN mkdir -p /var/www/html/storage /var/www/html/bootstrap/cache \
+    && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
+    && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
 # ─── Prepare environment ─────────────────────────────────────────────
-# Copy .env.example to .env (will be overwritten by Render's env vars)
 RUN cp .env.example .env || true
 RUN php artisan key:generate --force
 
