@@ -1,11 +1,18 @@
 #!/bin/bash
 set -e
 
+# ─── Debug: show current directory and files ──────────────────────
+echo "Current directory: $(pwd)"
+ls -la
+
+# ─── Remove any existing .env ─────────────────────────────────────
+rm -f .env
+
 # ─── Create .env from environment variables ──────────────────────
 cat > .env <<EOF
 APP_NAME="Felsci Labventory"
 APP_ENV=${APP_ENV:-production}
-APP_DEBUG=${APP_DEBUG:-false}
+APP_DEBUG=true   # debug enabled
 APP_URL=${APP_URL:-https://felscilabventory.onrender.com}
 APP_KEY=
 
@@ -16,32 +23,24 @@ DB_DATABASE=${DB_DATABASE}
 DB_USERNAME=${DB_USERNAME}
 DB_PASSWORD=${DB_PASSWORD}
 
-SESSION_DRIVER=${SESSION_DRIVER:-file}
-CACHE_DRIVER=${CACHE_DRIVER:-file}
+SESSION_DRIVER=file
+CACHE_DRIVER=file
 EOF
-
-# ─── Debug: list build directory ──────────────────────────────────
-echo "📂 Contents of public/build:"
-ls -la /var/www/html/public/build || echo "public/build not found!"
-echo "📄 Manifest content:"
-cat /var/www/html/public/build/manifest.json || echo "manifest.json not found!"
 
 # ─── Generate application key ────────────────────────────────────
 php artisan key:generate --force --no-interaction
 
-# ─── Clear any cached config, routes, views ─────────────────────
-php artisan config:clear
-php artisan route:clear
-php artisan view:clear
+# ─── Clear all cache ─────────────────────────────────────────────
+php artisan optimize:clear
+
+# ─── Run migrations (including session table if needed) ──────────
+echo "🚀 Running migrations..."
+php artisan migrate --force
 
 # ─── Cache configuration, routes, and views ──────────────────────
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
-
-# ─── Run migrations ──────────────────────────────────────────────
-echo "🚀 Running migrations..."
-php artisan migrate --force
 
 # ─── Start the server ────────────────────────────────────────────
 echo "🚀 Starting PHP server..."
