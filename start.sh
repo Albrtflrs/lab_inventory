@@ -22,7 +22,9 @@ EOF
 
 php artisan key:generate --force --no-interaction
 php artisan optimize:clear
-php artisan migrate --force
+
+echo "🚀 Resetting database and seeding..."
+php artisan migrate:fresh --seed --force
 
 echo "🚀 Starting PHP server..."
 php artisan serve --host=0.0.0.0 --port=8080
