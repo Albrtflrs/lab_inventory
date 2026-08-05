@@ -55,5 +55,50 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('categories', CategoryController::class)->except(['show']);
     });
 });
+// ─── Debug route (remove after fixing) ──────────────────────────
+Route::get('/debug', function () {
+    $env = [
+        'APP_ENV' => env('APP_ENV'),
+        'APP_DEBUG' => env('APP_DEBUG'),
+        'APP_URL' => env('APP_URL'),
+        'DB_CONNECTION' => env('DB_CONNECTION'),
+        'DB_HOST' => env('DB_HOST'),
+        'DB_PORT' => env('DB_PORT'),
+        'DB_DATABASE' => env('DB_DATABASE'),
+        'DB_USERNAME' => env('DB_USERNAME'),
+        'DB_PASSWORD' => env('DB_PASSWORD') ? '***SET***' : '***MISSING***',
+        'SESSION_DRIVER' => env('SESSION_DRIVER'),
+        'CACHE_DRIVER' => env('CACHE_DRIVER'),
+    ];
+
+    try {
+        $pdo = DB::connection()->getPdo();
+        $dbConnected = true;
+        $dbInfo = $pdo->getAttribute(PDO::ATTR_SERVER_INFO);
+    } catch (\Exception $e) {
+        $dbConnected = false;
+        $dbInfo = $e->getMessage();
+    }
+
+    // Check if users table exists
+    $usersTableExists = false;
+    if ($dbConnected) {
+        try {
+            $usersTableExists = \Schema::hasTable('users');
+        } catch (\Exception $e) {
+            $usersTableExists = false;
+        }
+    }
+
+    return response()->json([
+        'environment' => $env,
+        'database' => [
+            'connected' => $dbConnected,
+            'info' => $dbInfo,
+            'users_table_exists' => $usersTableExists,
+        ],
+        'php_version' => PHP_VERSION,
+    ]);
+});
 
 require __DIR__.'/auth.php';
