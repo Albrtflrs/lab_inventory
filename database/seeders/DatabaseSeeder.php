@@ -106,8 +106,9 @@ class DatabaseSeeder extends Seeder
         // ─── 4. Transactions ──────────────────────────────────────
         $users = User::where('role', 'student')->get();
 
-        // Separate status arrays to satisfy check constraints
-        $borrowStatuses = ['pending', 'approved', 'rejected'];
+        // Status arrays must match the enum in transactions_status_check:
+        // 'pending', 'approved', 'returned', 'overdue'  (no 'rejected' exists)
+        $borrowStatuses = ['pending', 'approved', 'overdue'];
         $returnStatuses = ['pending', 'approved', 'returned'];
 
         for ($day = 7; $day >= 0; $day--) {
