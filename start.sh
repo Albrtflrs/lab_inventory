@@ -5,7 +5,6 @@ set -e
 cat > .env <<EOF
 APP_NAME="Felsci Labventory"
 APP_ENV=${APP_ENV:-production}
-APP_KEY=
 APP_DEBUG=${APP_DEBUG:-false}
 APP_URL=${APP_URL:-http://localhost}
 
@@ -20,8 +19,8 @@ SESSION_DRIVER=${SESSION_DRIVER:-database}
 CACHE_DRIVER=${CACHE_DRIVER:-database}
 EOF
 
-# ─── Generate application key (replaces APP_KEY= in .env) ──────
-php artisan key:generate --force
+# ─── Generate application key ────────────────────────────────────
+php artisan key:generate --force --no-interaction
 
 # ─── Clear config cache to load new .env ────────────────────────
 php artisan config:clear
