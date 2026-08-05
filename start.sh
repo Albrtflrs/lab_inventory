@@ -20,6 +20,12 @@ SESSION_DRIVER=${SESSION_DRIVER:-file}
 CACHE_DRIVER=${CACHE_DRIVER:-file}
 EOF
 
+# ─── Debug: list build directory ──────────────────────────────────
+echo "📂 Contents of public/build:"
+ls -la /var/www/html/public/build || echo "public/build not found!"
+echo "📄 Manifest content:"
+cat /var/www/html/public/build/manifest.json || echo "manifest.json not found!"
+
 # ─── Generate application key ────────────────────────────────────
 php artisan key:generate --force --no-interaction
 
