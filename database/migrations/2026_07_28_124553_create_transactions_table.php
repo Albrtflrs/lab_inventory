@@ -11,19 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-    Schema::create('transactions', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('user_id')->constrained()->onDelete('cascade');
-        $table->foreignId('item_id')->constrained()->onDelete('cascade');
-        $table->enum('type', ['borrow', 'return']);
-        $table->integer('quantity');
-        $table->dateTime('borrowed_at');
-        $table->dateTime('returned_at')->nullable();
-        $borrowStatuses = ['pending', 'approved', 'overdue'];
-$returnStatuses = ['pending', 'approved', 'returned'];
-        $table->text('notes')->nullable();
-        $table->timestamps();
-    });
+        Schema::create('transactions', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('item_id')->constrained()->onDelete('cascade');
+            $table->enum('type', ['borrow', 'return']);
+            $table->integer('quantity');
+            $table->dateTime('borrowed_at');
+            $table->dateTime('returned_at')->nullable();
+            $table->enum('status', ['pending', 'approved', 'returned', 'overdue'])->default('pending');
+            $table->text('notes')->nullable();
+            $table->timestamps();
+        });
     }
 
     /**
