@@ -1,27 +1,59 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use Illuminate\Foundation\Application;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ItemController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
+    return redirect('/dashboard');
 });
 
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::middleware(['auth', 'verified'])->group(function () {
 
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Inventory CRUD
+    Route::resource('items', ItemController::class);
+
+    // ─── Category management (AJAX endpoint for inline creation) ──
+    Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
+
+    // Borrow & Return (Student)
+    Route::get('/borrow', [TransactionController::class, 'createBorrow'])->name('borrow.create');
+    Route::post('/borrow', [TransactionController::class, 'storeBorrow'])->name('borrow.store');
+    Route::get('/return', [TransactionController::class, 'createReturn'])->name('return.create');
+    Route::post('/return', [TransactionController::class, 'storeReturn'])->name('return.store');
+
+    // Pending Approvals (Teacher only)
+    Route::get('/pending/borrows', [TransactionController::class, 'pendingBorrows'])->name('pending.borrows');
+    Route::post('/approve/borrow/{transaction}', [TransactionController::class, 'approveBorrow'])->name('approve.borrow');
+    Route::post('/reject/borrow/{transaction}', [TransactionController::class, 'rejectBorrow'])->name('reject.borrow');
+    
+    Route::get('/pending/returns', [TransactionController::class, 'pendingReturns'])->name('pending.returns');
+    Route::post('/approve/return/{transaction}', [TransactionController::class, 'approveReturn'])->name('approve.return');
+    Route::post('/reject/return/{transaction}', [TransactionController::class, 'rejectReturn'])->name('reject.return');
+
+    // Notifications
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount'])->name('notifications.unread-count');
+    Route::get('/notifications/latest', [NotificationController::class, 'latest'])->name('notifications.latest');
+    Route::post('/notifications/{notification}/mark-read', [NotificationController::class, 'markAsRead'])->name('notifications.mark-read');
+    Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.mark-all-read');
+    Route::delete('/notifications/{notification}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
+
+    // History
+    Route::get('/history', [TransactionController::class, 'history'])->name('history');
+
+    // ─── Admin User & Category Management ───
+    Route::middleware(['role:admin,super_admin'])->prefix('admin')->name('admin.')->group(function () {
+        Route::resource('users', UserController::class);
+        Route::resource('categories', CategoryController::class)->except(['show']);
+    });
 });
 
 require __DIR__.'/auth.php';
