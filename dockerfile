@@ -42,11 +42,6 @@ RUN mkdir -p /var/www/html/storage/framework/views \
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-# ─── Pre‑cache Laravel configuration, routes, and views ──────────
-RUN php artisan config:cache
-RUN php artisan route:cache
-RUN php artisan view:cache
-
 # ─── Copy startup script ──────────────────────────────────────────
 COPY start.sh /start.sh
 RUN chmod +x /start.sh

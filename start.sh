@@ -7,6 +7,7 @@ APP_NAME="Felsci Labventory"
 APP_ENV=${APP_ENV:-production}
 APP_DEBUG=${APP_DEBUG:-false}
 APP_URL=${APP_URL:-http://localhost}
+APP_KEY=
 
 DB_CONNECTION=${DB_CONNECTION:-pgsql}
 DB_HOST=${DB_HOST}
@@ -22,8 +23,10 @@ EOF
 # ─── Generate application key ────────────────────────────────────
 php artisan key:generate --force --no-interaction
 
-# ─── Clear config cache to load new .env ────────────────────────
-php artisan config:clear
+# ─── Cache configuration, routes, and views (now with correct .env) ─
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
 
 # ─── Run migrations ──────────────────────────────────────────────
 echo "🚀 Running migrations..."
