@@ -45,11 +45,17 @@ RUN mkdir -p /var/www/html/storage/framework/views \
 RUN cp .env.example .env || true
 RUN php artisan key:generate --force
 
-# ─── Cache Laravel configuration, routes, and views ──────────────────
+# ─── Cache configuration, routes, and views ──────────────────────────
 RUN php artisan config:cache
 RUN php artisan route:cache
 RUN php artisan view:cache
 
-# ─── Expose port and start the server ────────────────────────────────
+# ─── Create startup script ───────────────────────────────────────────
+COPY start.sh /start.sh
+RUN chmod +x /start.sh
+
+# ─── Expose port ──────────────────────────────────────────────────────
 EXPOSE 8080
-CMD php artisan serve --host=0.0.0.0 --port=8080
+
+# ─── Use startup script to run migrations before serving ────────────
+ENTRYPOINT ["/start.sh"]
