@@ -40,13 +40,13 @@ class DatabaseSeeder extends Seeder
 
         // Admins (2)
         User::create([
-            'name' => 'Admin 1',
+            'name' => 'Admin One',
             'email' => 'admin1@felsci.com',
             'password' => Hash::make('password'),
             'role' => 'admin',
         ]);
         User::create([
-            'name' => 'Admin 2',
+            'name' => 'Admin Two',
             'email' => 'admin2@felsci.com',
             'password' => Hash::make('password'),
             'role' => 'admin',
@@ -107,7 +107,6 @@ class DatabaseSeeder extends Seeder
         $users = User::where('role', 'student')->get();
         $statuses = ['pending', 'approved', 'rejected', 'returned'];
 
-        // Only last 7 days, fewer transactions
         for ($day = 7; $day >= 0; $day--) {
             $date = Carbon::now()->subDays($day);
             $numTransactions = rand(2, 5);
@@ -122,14 +121,21 @@ class DatabaseSeeder extends Seeder
                     continue;
                 }
 
+                // ─── FIX: borrowed_at is NOT NULL – always set it ───
+                $borrowedAt = $date; // always set to the transaction date
+                $returnedAt = null;
+                if ($type === 'return' && $status === 'returned') {
+                    $returnedAt = $date;
+                }
+
                 Transaction::create([
                     'user_id' => $user->id,
                     'item_id' => $item->id,
                     'quantity' => $quantity,
                     'type' => $type,
                     'status' => $status,
-                    'borrowed_at' => $type === 'borrow' ? $date : null,
-                    'returned_at' => $type === 'return' && $status === 'returned' ? $date : null,
+                    'borrowed_at' => $borrowedAt,
+                    'returned_at' => $returnedAt,
                     'created_at' => $date,
                     'updated_at' => $date,
                 ]);
