@@ -5,7 +5,7 @@ import vue from '@vitejs/plugin-vue';
 export default defineConfig({
     plugins: [
         laravel({
-            input: 'resources/js/app.js',
+            input: ['resources/js/app.js'],
             refresh: true,
         }),
         vue({
@@ -17,8 +17,6 @@ export default defineConfig({
             },
         }),
     ],
-    // Use '/' as base – this is the default, so it can be omitted
-    // base: '/',
     build: {
         outDir: 'public/build',
         assetsDir: '',

@@ -21,16 +21,16 @@ CACHE_DRIVER=file
 LOG_CHANNEL=stderr
 EOF
 
-# ─── Generate key ─────────────────────────────────────────────────
+# ─── Generate application key ────────────────────────────────────
 php artisan key:generate --force --no-interaction
 
-# ─── Clear cache ──────────────────────────────────────────────────
+# ─── Clear all cached config ─────────────────────────────────────
 php artisan optimize:clear
 
 # ─── Run migrations ──────────────────────────────────────────────
 echo "🚀 Running migrations..."
 php artisan migrate --force
 
-# ─── Start server ────────────────────────────────────────────────
+# ─── Start the server ────────────────────────────────────────────
 echo "🚀 Starting PHP server..."
 php artisan serve --host=0.0.0.0 --port=8080

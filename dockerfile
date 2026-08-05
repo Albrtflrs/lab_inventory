@@ -34,6 +34,10 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction
 RUN npm install --legacy-peer-deps
 RUN npm run build
 
+# ─── Debug: verify build output ──────────────────────────────────
+RUN echo "📂 Contents of public/build:" && ls -la /var/www/html/public/build/ || echo "public/build not found!"
+RUN echo "📄 Manifest content:" && cat /var/www/html/public/build/manifest.json || echo "manifest.json not found!"
+
 # ─── Create Laravel cache & storage directories ──────────────────
 RUN mkdir -p /var/www/html/storage/framework/views \
     /var/www/html/storage/framework/cache \
