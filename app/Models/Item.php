@@ -9,7 +9,6 @@ class Item extends Model
 {
     use HasFactory;
 
-    // Allow mass assignment for these fields
     protected $fillable = [
         'name',
         'category_id',
@@ -19,31 +18,44 @@ class Item extends Model
         'status',
     ];
 
-    // Define the relationship to Category
     public function category()
     {
         return $this->belongsTo(Category::class);
     }
 
-    // Also define the relationship to Transactions
     public function transactions()
     {
         return $this->hasMany(Transaction::class);
     }
+
+    /**
+     * Send low-stock notifications to teachers/admins
+     * using the custom Notification model directly.
+     */
     public function notifyLowStock()
-{
-    if ($this->quantity <= $this->low_stock_threshold) {
-        // Check if there's already an unread notification for this item
-        $existing = \App\Models\Notification::where('data->item_id', $this->id)
-            ->where('type', 'low_stock')
-            ->whereNull('read_at')
-            ->exists();
-        if (!$existing) {
-            $users = \App\Models\User::whereIn('role', ['teacher', 'admin', 'super_admin'])->get();
-            foreach ($users as $user) {
-                $user->notify(new \App\Notifications\LowStockNotification($this));
+    {
+        if ($this->quantity <= $this->low_stock_threshold) {
+            // Avoid duplicate unread notifications for the same item
+            $existing = \App\Models\Notification::where('type', 'low_stock')
+                ->where('link', "/items/{$this->id}")
+                ->where('is_read', false)
+                ->exists();
+
+            if (!$existing) {
+                $users = \App\Models\User::whereIn('role', ['teacher', 'admin', 'super_admin'])->get();
+
+                foreach ($users as $user) {
+                    \App\Models\Notification::create([
+                        'user_id'   => $user->id,
+                        'sender_id' => null,
+                        'type'      => 'low_stock',
+                        'title'     => 'Low Stock Alert',
+                        'message'   => "Item '{$this->name}' has low stock: {$this->quantity} remaining (threshold: {$this->low_stock_threshold}).",
+                        'link'      => "/items/{$this->id}",
+                        'is_read'   => false,
+                    ]);
+                }
             }
         }
     }
-}
 }
