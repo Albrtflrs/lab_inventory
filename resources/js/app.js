@@ -6,6 +6,14 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createApp, h } from 'vue';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy';
 
+// ─── Fix mixed content ──────────────────────────────────────────
+if (window.Ziggy) {
+    window.Ziggy.url = window.location.origin;
+} else {
+    window.Ziggy = { url: window.location.origin };
+}
+// ────────────────────────────────────────────────────────────────
+
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 createInertiaApp({
