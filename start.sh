@@ -23,8 +23,12 @@ EOF
 # ─── Generate application key ────────────────────────────────────
 php artisan key:generate --force --no-interaction
 
-# ─── Clear and cache configuration ──────────────────────────────
+# ─── Clear any cached config, routes, views ─────────────────────
 php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+
+# ─── Cache configuration, routes, and views ──────────────────────
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache

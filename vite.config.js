@@ -2,6 +2,9 @@ import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
 
+// Use APP_URL for base if set, otherwise fallback to '/'
+const base = process.env.APP_URL ? '/' : '/';
+
 export default defineConfig({
     plugins: [
         laravel({
@@ -17,10 +20,8 @@ export default defineConfig({
             },
         }),
     ],
-    // Force HTTPS for production assets
+    base: base,
     server: {
         https: process.env.APP_ENV === 'production',
     },
-    // Use relative paths to avoid protocol issues
-    base: process.env.APP_ENV === 'production' ? '/' : '/',
 });
