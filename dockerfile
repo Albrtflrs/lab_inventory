@@ -30,13 +30,16 @@ COPY . .
 # ─── Install PHP dependencies ────────────────────────────────────
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-# ─── Install Node dependencies and build frontend ───────────────
+# ─── Install Node dependencies ──────────────────────────────────
 RUN npm install --legacy-peer-deps
-RUN npm run build
 
-# ─── Debug: verify build output ──────────────────────────────────
-RUN echo "📂 Contents of public/build:" && ls -la /var/www/html/public/build/ || echo "public/build not found!"
-RUN echo "📄 Manifest content:" && cat /var/www/html/public/build/manifest.json || echo "manifest.json not found!"
+# ─── Build frontend assets ──────────────────────────────────────
+RUN npm run build || (echo "❌ npm run build failed" && exit 1)
+
+# ─── Verify build output ────────────────────────────────────────
+RUN echo "📂 Contents of public/build:" && ls -la public/build/ || (echo "❌ public/build missing!" && exit 1)
+RUN test -f public/build/manifest.json || (echo "❌ Manifest missing!" && exit 1)
+RUN echo "✅ Manifest found:" && cat public/build/manifest.json
 
 # ─── Create Laravel cache & storage directories ──────────────────
 RUN mkdir -p /var/www/html/storage/framework/views \
