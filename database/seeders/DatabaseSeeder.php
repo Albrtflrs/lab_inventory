@@ -105,7 +105,10 @@ class DatabaseSeeder extends Seeder
 
         // ─── 4. Transactions ──────────────────────────────────────
         $users = User::where('role', 'student')->get();
-        $statuses = ['pending', 'approved', 'rejected', 'returned'];
+
+        // Separate status arrays to satisfy check constraints
+        $borrowStatuses = ['pending', 'approved', 'rejected'];
+        $returnStatuses = ['pending', 'approved', 'returned'];
 
         for ($day = 7; $day >= 0; $day--) {
             $date = Carbon::now()->subDays($day);
@@ -115,14 +118,21 @@ class DatabaseSeeder extends Seeder
                 $item = $items[array_rand($items)];
                 $quantity = rand(1, 2);
                 $type = rand(0, 1) ? 'borrow' : 'return';
-                $status = $statuses[array_rand($statuses)];
 
+                // Choose status based on type
+                if ($type === 'borrow') {
+                    $status = $borrowStatuses[array_rand($borrowStatuses)];
+                } else {
+                    $status = $returnStatuses[array_rand($returnStatuses)];
+                }
+
+                // Skip if borrow would exceed stock (for approved ones)
                 if ($type === 'borrow' && $item->quantity < $quantity && $status === 'approved') {
                     continue;
                 }
 
-                // ─── FIX: borrowed_at is NOT NULL – always set it ───
-                $borrowedAt = $date; // always set to the transaction date
+                // borrowed_at is NOT NULL, always set
+                $borrowedAt = $date;
                 $returnedAt = null;
                 if ($type === 'return' && $status === 'returned') {
                     $returnedAt = $date;
@@ -140,6 +150,7 @@ class DatabaseSeeder extends Seeder
                     'updated_at' => $date,
                 ]);
 
+                // Update stock for approved borrows/returns
                 if ($type === 'borrow' && $status === 'approved') {
                     $item->quantity -= $quantity;
                     $item->status = $item->quantity <= 0 ? 'out_of_stock' : ($item->quantity <= $item->low_stock_threshold ? 'low' : 'in_stock');
