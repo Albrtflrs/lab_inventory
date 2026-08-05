@@ -1,7 +1,6 @@
 #!/bin/bash
 set -e
 
-# ─── Create .env from environment variables ──────────────────────
 cat > .env <<EOF
 APP_NAME="Felsci Labventory"
 APP_ENV=${APP_ENV:-production}
@@ -21,16 +20,9 @@ CACHE_DRIVER=file
 LOG_CHANNEL=stderr
 EOF
 
-# ─── Generate application key ────────────────────────────────────
 php artisan key:generate --force --no-interaction
-
-# ─── Clear all cached config ─────────────────────────────────────
 php artisan optimize:clear
-
-# ─── Run migrations ──────────────────────────────────────────────
-echo "🚀 Running migrations..."
 php artisan migrate --force
 
-# ─── Start the server ────────────────────────────────────────────
 echo "🚀 Starting PHP server..."
 php artisan serve --host=0.0.0.0 --port=8080

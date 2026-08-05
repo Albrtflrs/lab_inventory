@@ -20,7 +20,7 @@ export default defineConfig({
     build: {
         outDir: 'public/build',
         assetsDir: '',
-        manifest: true,      // generate manifest.json
+        manifest: true,
         rollupOptions: {
             output: {
                 manualChunks: undefined,
