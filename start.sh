@@ -6,7 +6,7 @@ cat > .env <<EOF
 APP_NAME="Felsci Labventory"
 APP_ENV=${APP_ENV:-production}
 APP_DEBUG=${APP_DEBUG:-false}
-APP_URL=${APP_URL:-http://localhost}
+APP_URL=${APP_URL:-https://felscilabventory.onrender.com}
 APP_KEY=
 
 DB_CONNECTION=${DB_CONNECTION:-pgsql}
