@@ -16,14 +16,15 @@ DB_DATABASE=${DB_DATABASE}
 DB_USERNAME=${DB_USERNAME}
 DB_PASSWORD=${DB_PASSWORD}
 
-SESSION_DRIVER=${SESSION_DRIVER:-database}
-CACHE_DRIVER=${CACHE_DRIVER:-database}
+SESSION_DRIVER=${SESSION_DRIVER:-file}
+CACHE_DRIVER=${CACHE_DRIVER:-file}
 EOF
 
 # ─── Generate application key ────────────────────────────────────
 php artisan key:generate --force --no-interaction
 
-# ─── Cache configuration, routes, and views (now with correct .env) ─
+# ─── Clear and cache configuration ──────────────────────────────
+php artisan config:clear
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
