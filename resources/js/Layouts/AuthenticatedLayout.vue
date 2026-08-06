@@ -152,11 +152,11 @@ watch(() => page.props, () => {
                     <Link href="/dashboard" class="flex items-center gap-2 hover:opacity-80 transition py-2">
                         <img
                             src="/Logostr.png"
-                            alt="Felsci Labventory Logo"
+                            alt="FelSci Labventory Logo"
                             class="h-12 w-auto object-contain"
                         />
                         <span class="font-bold text-xl text-[#2563EB] hidden sm:inline">
-                            Felsci Labventory
+                            FelSci Labventory
                         </span>
                     </Link>
 

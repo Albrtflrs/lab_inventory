@@ -2,7 +2,7 @@
 set -e
 
 cat > .env <<EOF
-APP_NAME="Felsci Labventory"
+APP_NAME="FelSciLabventory"
 APP_ENV=${APP_ENV:-production}
 APP_DEBUG=true
 APP_URL=${APP_URL:-https://felscilabventory.onrender.com}
