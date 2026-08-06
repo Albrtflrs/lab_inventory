@@ -14,7 +14,7 @@ if (window.Ziggy) {
 }
 // ────────────────────────────────────────────────────────────────
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = 'FelSci Labventory';
 
 createInertiaApp({
     title: (title) => `${title} - ${appName}`,
