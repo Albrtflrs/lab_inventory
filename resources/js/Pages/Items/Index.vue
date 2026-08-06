@@ -59,7 +59,7 @@ const applyFilters = () => {
                             <span class="text-xs font-medium text-[#2563EB]">All items</span>
                         </span>
                         <Link
-                            v-if="['teacher', 'admin', 'superadmin'].includes($page.props.auth.user.role)"
+                            v-if="['teacher', 'admin', 'super_admin'].includes($page.props.auth.user.role)"
                             href="/items/create"
                             class="inline-flex items-center gap-2 bg-[#2563EB] text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-[#1E40AF] transition shadow-sm"
                         >
