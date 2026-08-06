@@ -4,7 +4,7 @@ import { computed, ref, onMounted, onUnmounted, watch } from 'vue';
 import {
     History,
     Users,
-    LayoutDashboard,
+    // LayoutDashboard,   // <-- removed
     ChevronDown,
     Menu,
     X,
@@ -35,8 +35,6 @@ const roleLabel = computed(() => {
 });
 
 // ─── Grouped nav config ────────────────────────────────────────────
-// Teachers/admins get their day-to-day actions under one "Manage" menu
-// instead of five flat links competing for space in the bar.
 const manageLinks = computed(() => {
     const links = [
         { name: 'items.index', label: 'Inventory', icon: '/icons/inventory.png', match: '/items' },
@@ -220,7 +218,6 @@ watch(() => page.props, () => {
     fetchUnreadCount();
 }, { deep: true });
 
-// Close the mobile drawer on navigation
 watch(() => page.url, () => {
     mobileMenuOpen.value = false;
 });
@@ -247,7 +244,8 @@ watch(() => page.url, () => {
                             class="nav-link"
                             :class="{ 'nav-link-active': $page.url.startsWith('/dashboard') }"
                         >
-                            <LayoutDashboard class="w-[18px] h-[18px]" stroke-width="2" />
+                            <!-- replaced with PNG -->
+                            <img src="/icons/dashboard.png" alt="" class="w-[18px] h-[18px] object-contain" />
                             <span>Dashboard</span>
                         </Link>
 
@@ -447,7 +445,8 @@ watch(() => page.url, () => {
                 <div v-if="mobileMenuOpen" class="md:hidden py-3 border-t border-gray-200/60">
                     <div class="flex flex-col gap-0.5">
                         <Link :href="route('dashboard')" class="mobile-link" :class="{ 'mobile-link-active': $page.url.startsWith('/dashboard') }">
-                            <LayoutDashboard class="w-5 h-5" /> Dashboard
+                            <!-- replaced with PNG -->
+                            <img src="/icons/dashboard.png" alt="" class="w-5 h-5 object-contain" /> Dashboard
                         </Link>
 
                         <template v-if="canManageInventory">
