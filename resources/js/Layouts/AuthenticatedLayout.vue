@@ -17,15 +17,10 @@ const isTeacher = computed(() => user.value?.role === 'teacher');
 const isAdmin = computed(() => user.value?.role === 'admin' || user.value?.role === 'super_admin');
 const canManageInventory = computed(() => isTeacher.value || isAdmin.value);
 
-const userInitials = computed(() => {
-    const name = user.value?.name || '';
-    return name
-        .split(' ')
-        .map((p) => p[0])
-        .filter(Boolean)
-        .slice(0, 2)
-        .join('')
-        .toUpperCase();
+const roleIcon = computed(() => {
+    if (isAdmin.value) return '/icons/user.png';
+    if (isTeacher.value) return '/icons/teacher.png';
+    return '/icons/student.png';
 });
 
 const roleLabel = computed(() => {
@@ -401,8 +396,8 @@ watch(() => page.url, () => {
                                 class="flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-lg hover:bg-blue-50 transition"
                                 :aria-expanded="userMenuOpen"
                             >
-                                <span class="w-8 h-8 rounded-full bg-[#2563EB] text-white text-xs font-bold flex items-center justify-center shrink-0">
-                                    {{ userInitials }}
+                                <span class="w-8 h-8 rounded-full bg-white ring-1 ring-gray-200 flex items-center justify-center shrink-0 overflow-hidden">
+                                    <img :src="roleIcon" :alt="roleLabel" class="w-5 h-5 object-contain" />
                                 </span>
                                 <span class="text-left leading-tight">
                                     <span class="block text-sm font-medium text-gray-800 max-w-[120px] truncate">{{ user?.name }}</span>
@@ -479,8 +474,8 @@ watch(() => page.url, () => {
 
                     <div class="pt-3 mt-3 border-t border-gray-200/60 flex items-center justify-between px-3">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-full bg-[#2563EB] text-white text-xs font-bold flex items-center justify-center">
-                                {{ userInitials }}
+                            <span class="w-8 h-8 rounded-full bg-white ring-1 ring-gray-200 flex items-center justify-center overflow-hidden">
+                                <img :src="roleIcon" :alt="roleLabel" class="w-5 h-5 object-contain" />
                             </span>
                             <span class="leading-tight">
                                 <span class="block text-sm font-medium text-gray-800">{{ user?.name }}</span>
