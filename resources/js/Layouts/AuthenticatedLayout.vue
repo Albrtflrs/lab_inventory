@@ -223,10 +223,10 @@ watch(() => page.url, () => {
         <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-white/40 shadow-sm">
             <div class="container mx-auto px-4">
                 <div class="flex justify-between items-center h-16">
-                    <!-- Logo -->
-                    <Link href="/dashboard" class="flex items-center gap-2 hover:opacity-80 transition py-2 shrink-0">
-                        <img src="/Logostr.png" alt="FelSci Labventory Logo" class="h-10 w-auto object-contain" />
-                        <span class="font-bold text-lg text-[#2563EB] hidden sm:inline tracking-tight">
+                    <!-- Logo: icon + wordmark visible at every breakpoint -->
+                    <Link href="/dashboard" class="flex items-center gap-1.5 sm:gap-2 hover:opacity-80 transition py-2 shrink-0 min-w-0">
+                        <img src="/Logostr.png" alt="FelSci Labventory Logo" class="h-8 sm:h-9 md:h-10 w-auto object-contain shrink-0" />
+                        <span class="font-bold text-sm sm:text-base md:text-lg text-[#2563EB] tracking-tight truncate">
                             FelSci Labventory
                         </span>
                     </Link>
@@ -268,7 +268,7 @@ watch(() => page.url, () => {
                                     :class="{ 'text-[#2563EB] font-semibold bg-blue-50/60': $page.url.startsWith(link.match) }"
                                 >
                                     <img v-if="link.icon" :src="link.icon" alt="" class="w-5 h-5 object-contain" />
-                                    <Users v-else class="w-5 h-5" />
+                                    <Users v-else class="w-5 h-5 text-[#FFC107]" />
                                     <span>{{ link.label }}</span>
                                 </Link>
                             </div>
@@ -299,7 +299,7 @@ watch(() => page.url, () => {
                             class="nav-link"
                             :class="{ 'nav-link-active': $page.url.startsWith('/history') }"
                         >
-                            <History class="w-[18px] h-[18px]" stroke-width="2" />
+                            <History class="w-[18px] h-[18px] text-[#2563EB]" stroke-width="2" />
                             <span>History</span>
                         </Link>
                     </nav>
@@ -452,7 +452,7 @@ watch(() => page.url, () => {
                                 :class="{ 'mobile-link-active': $page.url.startsWith(link.match) }"
                             >
                                 <img v-if="link.icon" :src="link.icon" alt="" class="w-5 h-5 object-contain" />
-                                <Users v-else class="w-5 h-5" />
+                                <Users v-else class="w-5 h-5 text-[#FFC107]" />
                                 {{ link.label }}
                             </Link>
                         </template>
@@ -466,7 +466,7 @@ watch(() => page.url, () => {
                         </template>
 
                         <Link :href="route('history')" class="mobile-link" :class="{ 'mobile-link-active': $page.url.startsWith('/history') }">
-                            <History class="w-5 h-5" /> History
+                            <History class="w-5 h-5 text-[#2563EB]" /> History
                         </Link>
                     </div>
 
