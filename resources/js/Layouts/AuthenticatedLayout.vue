@@ -388,15 +388,15 @@ watch(() => page.url, () => {
 
                         <!-- User menu (name + role + logout, consolidated) -->
                         <div ref="userMenuRef" class="relative hidden sm:block">
-                            <!-- ========== MODIFIED: bigger role icon ========== -->
+                            <!-- ========== MODIFIED: container w-8, image w-7 ========== -->
                             <button
                                 type="button"
                                 @click="toggleUserMenu"
-                                class="flex items-center gap-2 pl-3 pr-3 py-2 rounded-lg hover:bg-blue-50 transition"
+                                class="flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-lg hover:bg-blue-50 transition"
                                 :aria-expanded="userMenuOpen"
                             >
-                                <span class="w-12 h-12 rounded-full bg-white ring-1 ring-gray-200 flex items-center justify-center shrink-0 overflow-hidden">
-                                    <img :src="roleIcon" :alt="roleLabel" class="w-8 h-8 object-contain" />
+                                <span class="w-8 h-8 rounded-full bg-white ring-1 ring-gray-200 flex items-center justify-center shrink-0 overflow-hidden">
+                                    <img :src="roleIcon" :alt="roleLabel" class="w-7 h-7 object-contain" />
                                 </span>
                                 <span class="text-left leading-tight">
                                     <span class="block text-sm font-medium text-gray-800 max-w-[120px] truncate">{{ user?.name }}</span>
@@ -470,11 +470,11 @@ watch(() => page.url, () => {
                         </Link>
                     </div>
 
-                    <!-- ========== MODIFIED: bigger role icon in mobile ========== -->
+                    <!-- ========== MODIFIED: container w-8, image w-7 ========== -->
                     <div class="pt-3 mt-3 border-t border-gray-200/60 flex items-center justify-between px-3">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-12 h-12 rounded-full bg-white ring-1 ring-gray-200 flex items-center justify-center overflow-hidden">
-                                <img :src="roleIcon" :alt="roleLabel" class="w-8 h-8 object-contain" />
+                            <span class="w-8 h-8 rounded-full bg-white ring-1 ring-gray-200 flex items-center justify-center overflow-hidden">
+                                <img :src="roleIcon" :alt="roleLabel" class="w-7 h-7 object-contain" />
                             </span>
                             <span class="leading-tight">
                                 <span class="block text-sm font-medium text-gray-800">{{ user?.name }}</span>
