@@ -66,7 +66,7 @@ const toggleForgotModal = () => {
     <Head title="Login" />
 
     <!-- Full‑screen background container -->
-    <div class="h-screen w-full flex flex-col lg:flex-row font-body relative overflow-hidden">
+    <div class="min-h-screen w-full flex flex-col lg:flex-row lg:h-screen font-body relative overflow-x-hidden">
         <!-- Background image (full) -->
         <div class="absolute inset-0 -z-10">
             <img
@@ -81,82 +81,86 @@ const toggleForgotModal = () => {
         <!-- ─── Full‑width Blue Gradient Fade ─── -->
         <div class="absolute bottom-0 left-0 right-0 h-1/3 pointer-events-none bg-gradient-to-t from-[#2563EB]/30 via-[#2563EB]/10 to-transparent z-0"></div>
 
-        <!-- ─── Left Column: Brand & Tagline ────────────────────────────── -->
-        <div class="relative w-full lg:w-1/2 flex flex-col justify-center px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-6 lg:py-16 text-white order-1 lg:order-1 h-full z-10">
-            <div class="max-w-lg mx-auto lg:mx-0 text-center sm:text-left">
+        <!-- ─── Brand & Tagline ──────────────────────────────────────────
+             Mobile/Tablet: compact header strip, just enough for logo +
+             one-line tagline, so it never fights the form card for space.
+             Desktop (lg+): original full-height showcase column.
+        ─────────────────────────────────────────────────────────────── -->
+        <div class="relative w-full lg:w-1/2 flex flex-col justify-center px-4 sm:px-6 md:px-10 lg:px-12 pt-6 pb-3 sm:pt-8 sm:pb-4 lg:py-16 text-white order-1 lg:h-full z-10 shrink-0">
+            <div class="max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
                 <!-- Brand with school logo -->
-                <div class="flex items-center justify-center sm:justify-start gap-2 sm:gap-4 mb-2 sm:mb-5">
-                    <img src="/school.png" alt="School" class="h-6 sm:h-10 md:h-12 w-auto object-contain drop-shadow-lg" />
-                    <div class="flex items-center gap-1 sm:gap-2">
-                        <img src="/Logostr.png" alt="FelSci Labventory" class="h-4 sm:h-8 md:h-10 w-auto object-contain" />
-                        <span class="font-display text-xs sm:text-xl md:text-2xl font-semibold tracking-tight hidden sm:inline">FelSci Labventory</span>
+                <div class="flex items-center justify-center lg:justify-start gap-2.5 sm:gap-3 mb-1.5 sm:mb-3 lg:mb-5">
+                    <img src="/school.png" alt="School" class="h-7 sm:h-8 lg:h-12 w-auto object-contain drop-shadow-lg" />
+                    <div class="flex items-center gap-2">
+                        <img src="/Logostr.png" alt="FelSci Labventory" class="h-6 sm:h-7 lg:h-10 w-auto object-contain" />
+                        <span class="font-display text-sm sm:text-base lg:text-2xl font-semibold tracking-tight">FelSci Labventory</span>
                     </div>
                 </div>
 
-                <!-- Tagline -->
-                <h1 class="font-display text-base sm:text-3xl md:text-3xl lg:text-4xl font-bold leading-tight tracking-tight">
+                <!-- Tagline: one short line on mobile/tablet, full headline on desktop -->
+                <h1 class="font-display text-lg sm:text-xl lg:text-4xl font-bold leading-snug lg:leading-tight tracking-tight">
                     Run your lab <span class="text-[#FFC107]">without guesswork.</span>
                 </h1>
 
-                <!-- Description – hidden on phones -->
-                <p class="text-white/80 text-sm sm:text-base md:text-base lg:text-lg mt-1 sm:mt-3 max-w-sm mx-auto sm:mx-0 hidden sm:block">
+                <!-- Description – desktop only -->
+                <p class="text-white/80 text-base lg:text-lg mt-3 max-w-sm hidden lg:block">
                     One console for equipment, borrow logs, and reporting — built for teachers and lab staff who need answers fast.
                 </p>
 
-                <!-- Feature strip – hidden on phones -->
-                <div class="hidden sm:flex flex-wrap items-center justify-center sm:justify-start gap-x-3 sm:gap-x-4 gap-y-1 mt-3 sm:mt-5 pt-2 sm:pt-4 border-t border-white/20 max-w-md mx-auto sm:mx-0">
+                <!-- Feature strip – desktop only -->
+                <div class="hidden lg:flex flex-wrap items-center gap-x-4 gap-y-1 mt-5 pt-4 border-t border-white/20 max-w-md">
                     <div v-for="feature in [
                         { icon: Beaker, code: 'EQP', label: 'Equipment management' },
                         { icon: ArrowRight, code: 'B/R', label: 'Borrow & return tracking' },
                         { icon: Bell, code: 'NOTIF', label: 'Real-time notifications' },
                         { icon: GraduationCap, code: 'RPT', label: 'Real-time reports' },
                     ]" :key="feature.code" class="flex items-center gap-1.5">
-                        <component :is="feature.icon" class="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#FFC107]" />
-                        <span class="font-mono text-[8px] sm:text-[9px] md:text-[10px] text-white/60 uppercase tracking-wider">{{ feature.code }}</span>
+                        <component :is="feature.icon" class="w-3.5 h-3.5 text-[#FFC107]" />
+                        <span class="font-mono text-[10px] text-white/60 uppercase tracking-wider">{{ feature.code }}</span>
                     </div>
                 </div>
 
-                <!-- Version badge -->
-                <div class="flex items-center justify-center sm:justify-start gap-2 mt-2 sm:mt-4 text-white/40 font-mono text-[8px] sm:text-[9px] tracking-[0.2em] uppercase">
-                    <Check class="w-2.5 sm:w-3 h-2.5 sm:h-3 text-[#FFC107]" />
+                <!-- Version badge – desktop only -->
+                <div class="hidden lg:flex items-center gap-2 mt-4 text-white/40 font-mono text-[9px] tracking-[0.2em] uppercase">
+                    <Check class="w-3 h-3 text-[#FFC107]" />
                     <span>v1.0 — Secure — Real-time</span>
                 </div>
             </div>
         </div>
 
         <!-- ─── Right Column: Glassmorphism Form ────────────────────────── -->
-        <div class="relative w-full lg:w-1/2 flex items-center justify-center px-3 sm:px-4 md:px-6 lg:px-8 py-3 sm:py-8 lg:py-16 order-2 lg:order-2 h-full z-10">
+        <div class="relative w-full lg:w-1/2 flex flex-1 items-center justify-center px-4 sm:px-6 md:px-8 lg:px-8 pb-8 sm:pb-10 lg:py-16 order-2 lg:h-full z-10">
             <!-- Glass card -->
-            <div class="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-sm p-3 sm:p-5 md:p-6 rounded-2xl bg-white/15 backdrop-blur-xl border border-white/20 shadow-2xl shadow-black/30 min-h-[280px] sm:min-h-[380px] lg:min-h-[460px] flex flex-col justify-center">
+            <div class="w-full max-w-[360px] sm:max-w-sm md:max-w-md lg:max-w-sm mx-auto p-6 sm:p-7 md:p-8 lg:p-6 rounded-[28px] sm:rounded-3xl lg:rounded-2xl bg-white/20 backdrop-blur-2xl border border-white/25 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.6)] lg:shadow-2xl lg:shadow-black/30 flex flex-col justify-center">
 
                 <!-- Form title -->
-                <div class="text-center mb-2 sm:mb-4">
-                    <h2 class="font-display text-sm sm:text-lg lg:text-xl font-semibold text-white tracking-tight">Welcome back</h2>
-                    <p class="text-white/60 text-[10px] sm:text-[11px] lg:text-xs mt-0.5 sm:mt-1">Sign in to reach the inventory floor</p>
+                <div class="text-center mb-4 sm:mb-5 lg:mb-4">
+                    <h2 class="font-display text-xl sm:text-2xl lg:text-xl font-semibold text-white tracking-tight">Welcome back</h2>
+                    <p class="text-white/60 text-sm sm:text-sm lg:text-xs mt-1">Sign in to reach the inventory floor</p>
                 </div>
 
                 <!-- Status Message -->
                 <div
                     v-if="status"
-                    class="mb-2 sm:mb-3 p-2 bg-white/10 border border-white/20 rounded-lg text-[11px] sm:text-xs text-white flex items-center gap-2"
+                    class="mb-3 sm:mb-4 p-3 bg-white/10 border border-white/20 rounded-xl text-xs sm:text-sm text-white flex items-center gap-2"
                 >
-                    <Sparkles class="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#FFC107] flex-shrink-0" />
+                    <Sparkles class="w-4 h-4 text-[#FFC107] flex-shrink-0" />
                     {{ status }}
                 </div>
 
                 <!-- Login Form -->
                 <form
                     @submit.prevent="handleLogin"
-                    class="space-y-2.5 sm:space-y-3.5 flex-1 flex flex-col justify-center"
+                    class="space-y-4 sm:space-y-4 lg:space-y-3.5 flex-1 flex flex-col justify-center"
                 >
                     <!-- Email -->
                     <div>
-                        <label for="login-email" class="block font-mono text-[8px] sm:text-[8.5px] lg:text-[9.5px] tracking-[0.16em] uppercase text-white/50 mb-0.5 sm:mb-1">
+                        <label for="login-email" class="block font-mono text-[10px] lg:text-[9.5px] tracking-[0.16em] uppercase text-white/50 mb-1.5 lg:mb-1">
                             Email address
                         </label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-2.5 sm:pl-3 flex items-center pointer-events-none">
-                                <Mail class="h-3.5 sm:h-4 w-3.5 sm:w-4 text-white/40" />
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                                <Mail class="h-4 sm:h-4.5 w-4 sm:w-4.5 text-white/40" />
                             </div>
                             <input
                                 id="login-email"
@@ -166,21 +170,21 @@ const toggleForgotModal = () => {
                                 autofocus
                                 autocomplete="username"
                                 placeholder="teacher@school.com"
-                                class="w-full pl-8 sm:pl-9 pr-2.5 sm:pr-3 py-1.5 sm:py-2.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder:text-white/40 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:border-[#2563EB] transition-all"
+                                class="w-full pl-10 sm:pl-11 pr-3.5 py-3 sm:py-3 lg:py-2.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder:text-white/40 text-base lg:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:border-[#2563EB] transition-all"
                                 :class="{ '!border-red-400 focus:ring-red-400/40': loginForm.errors.email }"
                             />
                         </div>
-                        <p v-if="loginForm.errors.email" class="mt-1 text-[11px] sm:text-xs text-red-300">{{ loginForm.errors.email }}</p>
+                        <p v-if="loginForm.errors.email" class="mt-1 text-xs text-red-300">{{ loginForm.errors.email }}</p>
                     </div>
 
                     <!-- Password -->
                     <div>
-                        <label for="login-password" class="block font-mono text-[8px] sm:text-[8.5px] lg:text-[9.5px] tracking-[0.16em] uppercase text-white/50 mb-0.5 sm:mb-1">
+                        <label for="login-password" class="block font-mono text-[10px] lg:text-[9.5px] tracking-[0.16em] uppercase text-white/50 mb-1.5 lg:mb-1">
                             Password
                         </label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-2.5 sm:pl-3 flex items-center pointer-events-none">
-                                <Lock class="h-3.5 sm:h-4 w-3.5 sm:w-4 text-white/40" />
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                                <Lock class="h-4 sm:h-4.5 w-4 sm:w-4.5 text-white/40" />
                             </div>
                             <input
                                 id="login-password"
@@ -189,36 +193,36 @@ const toggleForgotModal = () => {
                                 required
                                 autocomplete="current-password"
                                 placeholder="••••••••"
-                                class="w-full pl-8 sm:pl-9 pr-8 sm:pr-10 py-1.5 sm:py-2.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder:text-white/40 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:border-[#2563EB] transition-all"
+                                class="w-full pl-10 sm:pl-11 pr-11 py-3 sm:py-3 lg:py-2.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder:text-white/40 text-base lg:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:border-[#2563EB] transition-all"
                                 :class="{ '!border-red-400 focus:ring-red-400/40': loginForm.errors.password }"
                             />
                             <button
                                 type="button"
                                 @click="togglePassword"
-                                class="absolute inset-y-0 right-0 pr-2.5 sm:pr-3 flex items-center text-white/40 hover:text-white/70 transition"
+                                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-white/40 hover:text-white/70 transition"
                                 :aria-label="showPassword ? 'Hide password' : 'Show password'"
                             >
-                                <Eye v-if="!showPassword" class="h-3.5 sm:h-4 w-3.5 sm:w-4" />
-                                <EyeOff v-else class="h-3.5 sm:h-4 w-3.5 sm:w-4" />
+                                <Eye v-if="!showPassword" class="h-4 sm:h-4.5 w-4 sm:w-4.5" />
+                                <EyeOff v-else class="h-4 sm:h-4.5 w-4 sm:w-4.5" />
                             </button>
                         </div>
-                        <p v-if="loginForm.errors.password" class="mt-1 text-[11px] sm:text-xs text-red-300">{{ loginForm.errors.password }}</p>
+                        <p v-if="loginForm.errors.password" class="mt-1 text-xs text-red-300">{{ loginForm.errors.password }}</p>
                     </div>
 
                     <!-- Remember Me & Forgot Password -->
-                    <div class="flex items-center justify-between pt-0.5 sm:pt-1">
-                        <label class="flex items-center gap-1.5 cursor-pointer text-white/70 text-[11px] sm:text-xs">
+                    <div class="flex items-center justify-between pt-1">
+                        <label class="flex items-center gap-2 cursor-pointer text-white/70 text-xs sm:text-sm">
                             <input
                                 type="checkbox"
                                 v-model="loginForm.remember"
-                                class="w-3 sm:w-3.5 h-3 sm:h-3.5 rounded border-white/30 text-[#2563EB] focus:ring-[#2563EB]/50 focus:ring-offset-0 transition"
+                                class="w-4 h-4 rounded border-white/30 text-[#2563EB] focus:ring-[#2563EB]/50 focus:ring-offset-0 transition"
                             />
                             Remember me
                         </label>
                         <button
                             type="button"
                             @click="toggleForgotModal"
-                            class="text-[11px] sm:text-xs text-[#FFC107] hover:text-[#FFD966] transition"
+                            class="text-xs sm:text-sm text-[#FFC107] hover:text-[#FFD966] transition"
                         >
                             Forgot password?
                         </button>
@@ -228,17 +232,17 @@ const toggleForgotModal = () => {
                     <button
                         type="submit"
                         :disabled="loginForm.processing || isSubmitting"
-                        class="w-full py-1.5 sm:py-2.5 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1E40AF] text-white font-medium text-xs sm:text-sm shadow-md shadow-[#2563EB]/30 hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 group disabled:opacity-70"
+                        class="w-full py-3.5 sm:py-3.5 lg:py-2.5 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1E40AF] active:bg-[#1E40AF] text-white font-medium text-sm sm:text-base lg:text-sm shadow-lg shadow-[#2563EB]/40 hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 group disabled:opacity-70"
                     >
-                        <span v-if="loginForm.processing || isSubmitting" class="inline-block w-3.5 sm:w-4 h-3.5 sm:h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                        <span v-if="loginForm.processing || isSubmitting" class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                         <span v-else>Sign in</span>
-                        <ArrowRight v-if="!loginForm.processing && !isSubmitting" class="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#FFC107] group-hover:translate-x-1 transition-transform" />
+                        <ArrowRight v-if="!loginForm.processing && !isSubmitting" class="w-4 h-4 text-[#FFC107] group-hover:translate-x-1 transition-transform" />
                     </button>
                 </form>
 
                 <!-- Footer -->
-                <div class="text-center mt-2 sm:mt-4 pt-1.5 sm:pt-3 border-t border-white/10">
-                    <p class="font-mono text-[7px] sm:text-[8px] tracking-[0.18em] uppercase text-white/30">FelSci — Lab Inventory System v1.0</p>
+                <div class="text-center mt-4 lg:mt-4 pt-3 border-t border-white/10">
+                    <p class="font-mono text-[8px] tracking-[0.18em] uppercase text-white/30">FelSci — Lab Inventory System v1.0</p>
                 </div>
             </div>
         </div>

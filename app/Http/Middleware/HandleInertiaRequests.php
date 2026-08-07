@@ -19,6 +19,18 @@ class HandleInertiaRequests extends Middleware
      */
     public function version(Request $request): ?string
     {
+        // Vite writes its manifest here. If your build outputs to a
+        // different directory, adjust this path to match.
+        $manifest = public_path('build/manifest.json');
+
+        if (! file_exists($manifest)) {
+            $manifest = public_path('build/.vite/manifest.json');
+        }
+
+        if (file_exists($manifest)) {
+            return md5_file($manifest);
+        }
+
         return parent::version($request);
     }
 
