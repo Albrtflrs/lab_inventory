@@ -5,7 +5,6 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Inertia\Inertia;
 
 class CheckPayment
 {
@@ -13,15 +12,8 @@ class CheckPayment
     {
         $user = Auth::user();
 
-        // ─── Super Admin bypass ──────────────────────────────────────
-        if ($user && $user->role === 'super_admin') {
-            return $next($request);
-        }
-
-        // ─── Admin bypass (optional) ──────────────────────────────────
-        if ($user && $user->role === 'admin') {
-            return $next($request);
-        }
+        // ─── ❌ REMOVED: Super Admin bypass ──────────────────────────
+        // ─── ❌ REMOVED: Admin bypass ─────────────────────────────────
 
         // ─── Check if user has paid ──────────────────────────────────
         if ($user && !$user->paid) {

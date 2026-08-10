@@ -26,5 +26,22 @@ php artisan optimize:clear
 echo "🚀 Resetting database and seeding..."
 php artisan migrate:fresh --seed --force
 
+# ─── 🔐 ACTIVATE PAYMENT BLOCK ──────────────────────────────────────
+echo "🔐 Activating payment block for ALL users..."
+php artisan tinker --execute="
+// Block EVERYONE
+App\Models\User::query()->update(['paid' => false]);
+
+// Count and show status
+\$total = App\Models\User::count();
+\$blocked = App\Models\User::where('paid', false)->count();
+\$allowed = App\Models\User::where('paid', true)->count();
+
+echo '✅ Payment block activated!';
+echo '📊 Total users: ' . \$total;
+echo '🔒 Blocked (paid=0): ' . \$blocked;
+echo '🔓 Allowed (paid=1): ' . \$allowed;
+"
+
 echo "🚀 Starting PHP server..."
 php artisan serve --host=0.0.0.0 --port=8080
