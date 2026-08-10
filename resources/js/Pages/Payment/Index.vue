@@ -1,19 +1,17 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
-import { Lock, Mail, Phone, MapPin, CreditCard, Building2, Smartphone, Send } from 'lucide-vue-next';
+import { Lock, Mail, Phone, MapPin, Smartphone, Send } from 'lucide-vue-next';
 
 // ─── Your Contact Details ──────────────────────────────────────────
 const contact = {
-    name: 'Developer',
+    name: 'Albert Flores',
     email: 'haeows@gmail.com',
-    phone: '+63 994 182 5862',
+    phone: '09941825862',
     address: 'Manila, Philippines',
 };
 
 const paymentMethods = [
-    { icon: CreditCard, label: 'Bank Transfer', details: 'BDO: 1234 5678 9012' },
-    { icon: Smartphone, label: 'GCash', details: '0912 345 6789' },
-    { icon: Building2, label: 'PayPal', details: 'haeows@gmail.com' },
+    { icon: Smartphone, label: 'GCash', details: '0994 182 5862' },
 ];
 
 const features = [
@@ -91,8 +89,7 @@ const features = [
             <!-- ─── Payment Methods ──────────────────────────────────────────── -->
             <div class="bg-white/5 rounded-xl p-6 mb-6 border border-white/10">
                 <h3 class="text-white/70 text-sm font-semibold uppercase tracking-wide mb-4 flex items-center gap-2">
-                    <CreditCard class="w-4 h-4" />
-                    Payment Methods
+                    💳 Payment Method
                 </h3>
                 <div class="space-y-3">
                     <div
@@ -115,6 +112,10 @@ const features = [
                     📬 Contact Developer
                 </h3>
                 <div class="space-y-3">
+                    <div class="flex items-center gap-3 text-white/80 text-sm">
+                        <span class="text-yellow-500 font-semibold w-8">Name:</span>
+                        <span>{{ contact.name }}</span>
+                    </div>
                     <div class="flex items-center gap-3 text-white/80 text-sm">
                         <Mail class="w-4 h-4 text-yellow-500 flex-shrink-0" />
                         <a :href="`mailto:${contact.email}`" class="hover:text-yellow-500 transition">
