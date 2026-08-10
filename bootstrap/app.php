@@ -3,6 +3,8 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Contracts\Container\BindingResolutionException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -16,11 +18,19 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
         ]);
 
-        // ─── Register role and payment middleware ───
+        // ─── Register middleware aliases ───
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'check.payment' => \App\Http\Middleware\CheckPayment::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // ─── Custom error pages ──────────────────────────────────────
+        $exceptions->render(function (NotFoundHttpException $e) {
+            return response()->view('errors.404', [], 404);
+        });
+
+        $exceptions->render(function (BindingResolutionException $e) {
+            return response()->view('errors.500', [], 500);
+        });
     })->create();
