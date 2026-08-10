@@ -7,12 +7,24 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::get('/', function () {
     return redirect('/dashboard');
 });
 
-Route::middleware(['auth', 'verified'])->group(function () {
+// ─── Payment Routes (No Payment Middleware) ────────────────────────
+Route::get('/payment', function () {
+    return Inertia::render('Payment/Index');
+})->name('payment')->middleware('auth');
+
+Route::post('/payment/complete', function () {
+    auth()->user()->markAsPaid();
+    return redirect()->route('dashboard')->with('success', 'Payment confirmed! Welcome!');
+})->name('payment.complete')->middleware('auth');
+
+// ─── Protected Routes (Requires Authentication + Payment) ─────────
+Route::middleware(['auth', 'verified', 'check.payment'])->group(function () {
 
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -55,6 +67,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('categories', CategoryController::class)->except(['show']);
     });
 });
+
 // ─── Debug route (remove after fixing) ──────────────────────────
 Route::get('/debug', function () {
     $env = [

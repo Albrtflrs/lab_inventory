@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // ─── Register role middleware ───
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'check.payment' => \App\Http\Middleware\CheckPayment::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
