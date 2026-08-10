@@ -7,7 +7,7 @@ const contact = {
     name: 'Albert Flores',
     email: 'haeows@gmail.com',
     phone: '09941825862',
-    address: 'Manila, Philippines',
+    address: 'Kalibo, Aklan, Philippines',
 };
 
 const paymentMethods = [
