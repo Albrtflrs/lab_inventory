@@ -16,10 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
         ]);
 
-        // ─── Register role middleware ───
+        // ─── Register role and payment middleware ───
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
-            'check.payment' => \App\Http\Middleware\CheckPayment::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

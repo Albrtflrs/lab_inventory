@@ -1,16 +1,28 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
-import { Lock, Mail, Phone, MapPin, CreditCard, Building2, Smartphone } from 'lucide-vue-next';
+import { Head } from '@inertiajs/vue3';
+import { Lock, Mail, Phone, MapPin, CreditCard, Building2, Smartphone, Send } from 'lucide-vue-next';
 
 // ─── Your Contact Details ──────────────────────────────────────────
 const contact = {
-    name: 'Albert Flores',
-    email: 'haeows@gmai.com',
-    phone: '+63 9941 825 862',
+    name: 'Developer',
+    email: 'haeows@gmail.com',
+    phone: '+63 994 182 5862',
+    address: 'Manila, Philippines',
 };
 
 const paymentMethods = [
-    { icon: Smartphone, label: 'GCash', details: '099 4182 5862' },
+    { icon: CreditCard, label: 'Bank Transfer', details: 'BDO: 1234 5678 9012' },
+    { icon: Smartphone, label: 'GCash', details: '0912 345 6789' },
+    { icon: Building2, label: 'PayPal', details: 'haeows@gmail.com' },
+];
+
+const features = [
+    'Full Inventory Management',
+    'Borrow & Return Tracking',
+    'Real-time Notifications',
+    'Transaction History',
+    'QR Code Scanning',
+    'Email Alerts',
 ];
 </script>
 
@@ -26,7 +38,7 @@ const paymentMethods = [
         ></div>
         <div class="fixed inset-0 -z-10 bg-[#0B1E33]/70 backdrop-blur-sm" aria-hidden="true"></div>
 
-        <!-- Floating particles (optional) -->
+        <!-- Floating particles -->
         <div class="fixed inset-0 -z-5 pointer-events-none overflow-hidden opacity-20">
             <div class="floating-molecule m1"></div>
             <div class="floating-molecule m2"></div>
@@ -58,6 +70,24 @@ const paymentMethods = [
                 <p class="text-white/70 text-lg mt-2">One-time payment to access the system</p>
             </div>
 
+            <!-- ─── Features (What you get) ─────────────────────────────────── -->
+            <div class="bg-white/5 rounded-xl p-6 mb-6 border border-white/10">
+                <h3 class="text-white/70 text-sm font-semibold uppercase tracking-wide mb-4 flex items-center gap-2">
+                    <Send class="w-4 h-4" />
+                    What You Get
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <div
+                        v-for="feature in features"
+                        :key="feature"
+                        class="text-white/80 text-xs flex items-center gap-1.5"
+                    >
+                        <span class="text-yellow-500">✦</span>
+                        {{ feature }}
+                    </div>
+                </div>
+            </div>
+
             <!-- ─── Payment Methods ──────────────────────────────────────────── -->
             <div class="bg-white/5 rounded-xl p-6 mb-6 border border-white/10">
                 <h3 class="text-white/70 text-sm font-semibold uppercase tracking-wide mb-4 flex items-center gap-2">
@@ -68,9 +98,9 @@ const paymentMethods = [
                     <div
                         v-for="method in paymentMethods"
                         :key="method.label"
-                        class="flex items-center gap-4 p-3 rounded-lg bg-white/5 border border-white/10"
+                        class="flex items-center gap-4 p-3 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition"
                     >
-                        <component :is="method.icon" class="w-5 h-5 text-yellow-500" />
+                        <component :is="method.icon" class="w-5 h-5 text-yellow-500 flex-shrink-0" />
                         <div>
                             <p class="text-white font-medium text-sm">{{ method.label }}</p>
                             <p class="text-white/50 text-sm font-mono">{{ method.details }}</p>
@@ -107,9 +137,8 @@ const paymentMethods = [
             <!-- ─── Footer Actions ────────────────────────────────────────────── -->
             <div class="flex flex-col sm:flex-row gap-3">
                 <button
-                    @click="() => {}"
                     disabled
-                    class="flex-1 py-3 px-6 rounded-lg bg-yellow-500/50 cursor-not-allowed text-white/50 font-medium"
+                    class="flex-1 py-3 px-6 rounded-lg bg-yellow-500/40 cursor-not-allowed text-white/50 font-medium"
                 >
                     ⏳ Awaiting Payment
                 </button>
@@ -166,5 +195,12 @@ const paymentMethods = [
 
 @media (max-width: 640px) {
     .floating-molecule { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-fadeInUp,
+    .floating-molecule {
+        animation: none !important;
+    }
 }
 </style>
