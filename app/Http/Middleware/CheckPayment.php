@@ -10,10 +10,12 @@ class CheckPayment
 {
     public function handle(Request $request, Closure $next)
     {
-        $user = Auth::user();
+        // ─── Check if payment block is enabled ──────────────────────
+        if (!env('PAYMENT_BLOCK_ENABLED', false)) {
+            return $next($request);
+        }
 
-        // ─── ❌ REMOVED: Super Admin bypass ──────────────────────────
-        // ─── ❌ REMOVED: Admin bypass ─────────────────────────────────
+        $user = Auth::user();
 
         // ─── Check if user has paid ──────────────────────────────────
         if ($user && !$user->paid) {

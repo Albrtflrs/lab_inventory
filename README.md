@@ -1,59 +1,328 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+#  FelSci Labventory
+### Laboratory Inventory Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-stack web application for managing laboratory equipment, supplies, and borrow/return tracking built with Laravel and Vue.js.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+##  Table of Contents
+- [Features](#-features)
+- [Technology Stack](#-technology-stack)
+- [System Requirements](#-system-requirements)
+- [Installation Guide](#-installation-guide)
+- [Environment Setup](#-environment-setup)
+- [Database Configuration](#-database-configuration)
+- [Running the Application](#-running-the-application)
+- [User Roles & Permissions](#-user-roles--permissions)
+- [Testing the Application](#-testing-the-application)
+- [Deployment](#-deployment)
+- [Screenshots](#-screenshots)
+- [Troubleshooting](#-troubleshooting)
+- [Credits](#-credits)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+##  Features
 
-## Learning Laravel
+| # | Feature | Description |
+|---|---------|-------------|
+| 1 | **Secure Login System** | Role-based authentication for Student, Teacher, Admin, and Super Admin accounts |
+| 2 | **Inventory Management** | Add, edit, and delete laboratory equipment and supplies |
+| 3 | **Stock Tracking** | Monitor quantity and availability of laboratory items |
+| 4 | **Borrowing Module** | Students can view items and submit borrowing requests |
+| 5 | **Return Module** | Record returned equipment with status updates |
+| 6 | **Transaction History** | Complete log of all borrowing and return transactions |
+| 7 | **Search & Filter** | Search items by name, category, or status |
+| 8 | **Stock Monitoring** | Identify items that are running low or out of stock |
+| 9 | **Equipment Descriptions** | Safety instructions and proper usage guide for each item |
+| 10 | **Responsive Design** | Works on desktop, laptop, tablet, and smartphone |
+| 11 | **Real-time Notifications** | In-app notifications for borrow/return requests |
+| 12 | **Admin Dashboard** | User management with role assignment |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+##  Technology Stack
 
-## Laravel Sponsors
+### Backend
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| **PHP** | 8.2+ | Server-side language |
+| **Laravel** | 12.x | PHP framework |
+| **PostgreSQL** | 15+ | Production database |
+| **MySQL** | 8.0+ | Local development database |
+| **Laravel Breeze** | Latest | Authentication scaffolding |
+| **Laravel Sanctum** | Latest | API authentication |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Frontend
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| **Vue.js** | 3.x | JavaScript framework |
+| **Inertia.js** | Latest | Single-page app without API |
+| **Tailwind CSS** | 3.x | Styling and responsive design |
+| **Lucide Vue** | Latest | Icon library |
 
-### Premium Partners
+### Deployment
+| Technology | Purpose |
+|------------|---------|
+| **Render.com** | Cloud hosting (free tier) |
+| **PostgreSQL** | Production database (managed by Render) |
+| **SSL/HTTPS** | Auto-generated by Render |
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+##  System Requirements
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Before you begin, ensure you have the following installed:
 
-## Code of Conduct
+| Requirement | Version | Check Command |
+|-------------|---------|---------------|
+| **PHP** | 8.2+ | `php -v` |
+| **Composer** | 2.x | `composer -v` |
+| **Node.js** | 18+ | `node -v` |
+| **NPM** | 9+ | `npm -v` |
+| **MySQL** | 8.0+ | `mysql --version` |
+| **Git** | Latest | `git --version` |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+##  Installation Guide
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Step 1: Clone the Repository
 
-## License
+```bash
+git clone https://github.com/Albrtflrs/lab_inventory
+cd lab-inventory-system
+Step 2: Install PHP Dependencies
+bash
+composer install
+Step 3: Install Node.js Dependencies
+bash
+npm install
+Step 4: Create Environment File
+bash
+cp .env.example .env
+Step 5: Generate Application Key
+bash
+php artisan key:generate
+Step 6: Configure Database
+Edit the .env file and update your database credentials:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=lab_inventory
+DB_USERNAME=root
+DB_PASSWORD=your_password
+Step 7: Run Migrations and Seeders
+bash
+php artisan migrate
+php artisan db:seed
+Step 8: Build Frontend Assets
+bash
+npm run build
+Step 9: Start the Development Server
+Terminal 1 (Backend):
+
+bash
+php artisan serve
+Terminal 2 (Frontend - for development):
+
+bash
+npm run dev
+Step 10: Access the Application
+Open your browser and go to:
+
+text
+http://localhost:8000
+  Default User Accounts
+Email	Password	Role
+admin@school.com	password	Super Admin
+admin@lab.com	password	Admin
+teacher@school.com	password	Teacher
+student@school.com	password	Student
+ User Roles & Permissions
+Feature	                        Student     	Teacher     	Admin	    Super Admin
+Login	                           ✅	        ✅	           ✅	        ✅
+View Dashboard	                   ✅	        ✅	           ✅	        ✅
+View Inventory	                   ✅	        ✅	           ✅	        ✅
+Add/Edit/Delete Items	           ❌	        ✅	           ✅	        ✅
+Borrow Items	                   ✅	        ❌	           ❌	        ❌
+Return Items	                   ✅	        ❌	           ❌	        ❌
+Approve Borrow/Return	           ❌	        ✅	           ✅	        ✅
+View All History	               ❌	        ✅	           ✅	        ✅
+Manage Users	                   ❌	        ❌	           ✅	        ✅
+Payment Block Control	           ❌	        ❌	           ❌	        ✅
+
+Testing the Application
+Test Student Flow
+Login as student@school.com / password
+
+Navigate to Borrow → Select an item → Submit request
+
+Navigate to Return → Request return
+
+View your History
+
+Test Teacher Flow
+Login as teacher@school.com / password
+
+Navigate to Inventory → Add/Edit/Delete items
+
+Navigate to Pending Borrows → Approve/Reject requests
+
+Navigate to Pending Returns → Approve/Reject returns
+
+View all History
+
+Test Admin Flow
+Login as admin@school.com / password
+
+Navigate to Users → Add/Edit/Delete users
+
+Navigate to Categories → Manage categories
+
+📁 Project Structure
+text
+lab-inventory-system/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Admin/
+│   │   │   │   └── UserController.php
+│   │   │   ├── DashboardController.php
+│   │   │   ├── ItemController.php
+│   │   │   ├── NotificationController.php
+│   │   │   └── TransactionController.php
+│   │   └── Middleware/
+│   │       ├── RoleMiddleware.php
+│   │       └── CheckPayment.php
+│   ├── Models/
+│   │   ├── User.php
+│   │   ├── Item.php
+│   │   ├── Category.php
+│   │   ├── Transaction.php
+│   │   └── Notification.php
+│   └── Console/
+│       └── Commands/
+│           └── BlockPayment.php
+├── database/
+│   ├── migrations/
+│   └── seeders/
+│       └── DatabaseSeeder.php
+├── resources/
+│   ├── js/
+│   │   ├── Pages/
+│   │   │   ├── Auth/
+│   │   │   ├── Admin/
+│   │   │   ├── Items/
+│   │   │   ├── Transactions/
+│   │   │   ├── Payment/
+│   │   │   └── Dashboard.vue
+│   │   └── Layouts/
+│   │       └── AuthenticatedLayout.vue
+│   └── views/
+├── routes/
+│   ├── web.php
+│   └── api.php
+├── public/
+│   ├── icons/
+│   └── images/
+├── .env
+├── package.json
+├── composer.json
+├── README.md
+└── start.sh
+  Deployment
+Deploy to Render.com
+Push your code to GitHub
+
+bash
+git add .
+git commit -m "Ready for deployment"
+git push origin main
+Create a Web Service on Render
+
+Connect your GitHub repository
+
+Select "Build and deploy from a Git repository"
+
+Configure Environment Variables
+
+Variable	Value
+APP_ENV	production
+APP_DEBUG	false
+APP_KEY	(Generated by Laravel)
+APP_URL	https://your-app.onrender.com
+DB_CONNECTION	pgsql
+DB_HOST	(From Render PostgreSQL)
+DB_PORT	5432
+DB_DATABASE	(From Render PostgreSQL)
+DB_USERNAME	(From Render PostgreSQL)
+DB_PASSWORD	(From Render PostgreSQL)
+Create a PostgreSQL Database on Render
+
+Click "New" → "PostgreSQL"
+
+Copy the connection details
+
+Set Build Commands
+
+Build Command: composer install --no-dev && npm install && npm run build
+
+Start Command: php artisan serve --host=0.0.0.0 --port=$PORT
+
+Run Migrations
+
+bash
+php artisan migrate --force
+php artisan db:seed --force
+
+
+❓ Troubleshooting
+Common Issues
+Issue	Solution
+**419	Page Expired**	Clear browser cache or run php artisan cache:clear
+**500	Server Error**	Check storage/logs/laravel.log for details
+CSRF Token Mismatch	Regenerate key: php artisan key:generate
+Database Connection Error	Check .env database credentials
+Vite Not Loading	Run npm run dev in a separate terminal
+
+
+Run: php artisan config:clear && php artisan cache:clear
+
+Email Not Sending
+Email notifications are not implemented in this version. Use in-app notifications instead.
+
+📝 Credits
+Developer: Albert Flores
+Email: haeows@gmail.com
+GitHub: github.com/Albrtflrs
+
+
+📄 License
+This project is for educational purposes only.
+
+🔗 Links
+Laravel Documentation
+
+Vue.js Documentation
+
+Inertia.js Documentation
+
+Render.com Documentation
+
+📌 Quick Commands Summary
+Task	Command
+Install PHP dependencies	composer install
+Install JS dependencies	npm install
+Run migrations	php artisan migrate
+Seed database	php artisan db:seed
+Build assets	npm run build
+Start local server	php artisan serve
+Start Vite (dev)	npm run dev
+Clear cache	php artisan config:clear
+Block all users (payment)	php artisan tinker --execute="App\Models\User::query()->update(['paid' => false]);"
+Unblock all users (payment)	php artisan tinker --execute="App\Models\User::query()->update(['paid' => true]);"
+
+text
