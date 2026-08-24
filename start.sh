@@ -25,12 +25,18 @@ EOF
 php artisan key:generate --force --no-interaction
 php artisan optimize:clear
 
-# ─── Use refresh instead of fresh ──────────────────────────────────
-echo "🚀 Refreshing database (safe rollback + migrate)..."
-php artisan migrate:refresh --seed --force
+# ─── Use migrate:fresh with CASCADE (PostgreSQL specific) ──────────
+echo "🚀 Refreshing database (using migrate:fresh)..."
+php artisan migrate:fresh --seed --force
 
-# ─── Alternative: Use fresh with caution ──────────────────────────
-# php artisan migrate:fresh --seed --force
+# ─── Alternative: Use raw SQL to drop all tables with CASCADE ──────
+# echo "🚀 Dropping all tables with CASCADE..."
+# php artisan tinker --execute="
+#     DB::statement('DROP SCHEMA public CASCADE;');
+#     DB::statement('CREATE SCHEMA public;');
+# "
+# php artisan migrate --force
+# php artisan db:seed --force
 
 # ─── Fix: Update transactions status check constraint ──────────────
 echo "🔧 Updating transactions status check constraint..."
