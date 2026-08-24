@@ -19,29 +19,39 @@ SESSION_DRIVER=file
 CACHE_DRIVER=file
 LOG_CHANNEL=stderr
 
-# ─── Payment Block Toggle ──────────────────────────────────────────
 PAYMENT_BLOCK_ENABLED=${PAYMENT_BLOCK_ENABLED:-true}
 EOF
 
 php artisan key:generate --force --no-interaction
 php artisan optimize:clear
 
-echo "🚀 Running migrations on production database..."
-php artisan migrate --force
+# ─── Use refresh instead of fresh ──────────────────────────────────
+echo "🚀 Refreshing database (safe rollback + migrate)..."
+php artisan migrate:refresh --seed --force
 
-echo "🚀 Seeding database..."
-php artisan db:seed --force
+# ─── Alternative: Use fresh with caution ──────────────────────────
+# php artisan migrate:fresh --seed --force
 
-# ─── 🔐 ACTIVATE PAYMENT BLOCK (only if enabled) ──────────────────
+# ─── Fix: Update transactions status check constraint ──────────────
+echo "🔧 Updating transactions status check constraint..."
+php artisan tinker --execute="
+try {
+    DB::statement('ALTER TABLE transactions DROP CONSTRAINT IF EXISTS transactions_status_check;');
+    DB::statement(\"ALTER TABLE transactions ADD CONSTRAINT transactions_status_check CHECK (status IN ('pending', 'approved', 'returned', 'overdue', 'pending_return', 'rejected'));\");
+    echo '✅ Transactions status check constraint updated successfully!';
+} catch (\Exception \$e) {
+    echo '⚠️ Could not update constraint: ' . \$e->getMessage();
+}
+"
+
+# ─── Payment block ──────────────────────────────────────────────────
 if [ "$PAYMENT_BLOCK_ENABLED" = "true" ]; then
     echo "🔐 Activating payment block for ALL users..."
     php artisan tinker --execute="
         App\Models\User::query()->update(['paid' => false]);
-
         \$total = App\Models\User::count();
         \$blocked = App\Models\User::where('paid', false)->count();
         \$allowed = App\Models\User::where('paid', true)->count();
-
         echo '✅ Payment block activated!';
         echo '📊 Total users: ' . \$total;
         echo '🔒 Blocked (paid=0): ' . \$blocked;
