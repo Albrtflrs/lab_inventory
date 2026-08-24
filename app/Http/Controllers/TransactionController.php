@@ -370,23 +370,22 @@ class TransactionController extends Controller
     /**
      * Display transaction history
      */
-    public function history()
-    {
-        $user = auth()->user();
-        $isTeacher = $user->role === 'teacher';
+public function history()
+{
+    $user = auth()->user();
 
-        $query = Transaction::with(['user', 'item', 'item.category']);
-
-        if (!$isTeacher) {
-            $query->where('user_id', $user->id);
-        }
-
-        $transactions = $query->latest()->paginate(20);
-
-        return Inertia::render('Transactions/History', [
-            'transactions' => $transactions,
-        ]);
+    if (!in_array($user->role, ['super_admin', 'teacher'])) {
+        abort(403, 'You are not authorized to view transaction history.');
     }
+
+    $transactions = Transaction::with(['user', 'item', 'item.category'])
+        ->latest()
+        ->paginate(20);
+
+    return Inertia::render('Transactions/History', [
+        'transactions' => $transactions,
+    ]);
+}
 
     /**
      * Helper: Update item status based on quantity
