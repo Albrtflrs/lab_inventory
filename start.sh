@@ -26,8 +26,11 @@ EOF
 php artisan key:generate --force --no-interaction
 php artisan optimize:clear
 
-echo "🚀 Resetting database and seeding..."
-php artisan migrate:fresh --seed --force
+echo "🚀 Running migrations on production database..."
+php artisan migrate --force
+
+echo "🚀 Seeding database..."
+php artisan db:seed --force
 
 # ─── 🔐 ACTIVATE PAYMENT BLOCK (only if enabled) ──────────────────
 if [ "$PAYMENT_BLOCK_ENABLED" = "true" ]; then
@@ -39,10 +42,10 @@ if [ "$PAYMENT_BLOCK_ENABLED" = "true" ]; then
         \$blocked = App\Models\User::where('paid', false)->count();
         \$allowed = App\Models\User::where('paid', true)->count();
 
-        echo ' Payment block activated!';
-        echo ' Total users: ' . \$total;
-        echo ' Blocked (paid=0): ' . \$blocked;
-        echo ' Allowed (paid=1): ' . \$allowed;
+        echo '✅ Payment block activated!';
+        echo '📊 Total users: ' . \$total;
+        echo '🔒 Blocked (paid=0): ' . \$blocked;
+        echo '🔓 Allowed (paid=1): ' . \$allowed;
     "
 else
     echo "✅ Payment block is DISABLED. All users can access the system."
