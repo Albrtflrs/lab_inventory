@@ -23,20 +23,14 @@ PAYMENT_BLOCK_ENABLED=${PAYMENT_BLOCK_ENABLED:-true}
 EOF
 
 php artisan key:generate --force --no-interaction
-php artisan optimize:clear
 
-# ─── Use migrate:fresh with CASCADE (PostgreSQL specific) ──────────
+# ─── Run migrations FIRST (creates all tables) ──────────────────────
 echo "🚀 Refreshing database (using migrate:fresh)..."
 php artisan migrate:fresh --seed --force
 
-# ─── Alternative: Use raw SQL to drop all tables with CASCADE ──────
-# echo "🚀 Dropping all tables with CASCADE..."
-# php artisan tinker --execute="
-#     DB::statement('DROP SCHEMA public CASCADE;');
-#     DB::statement('CREATE SCHEMA public;');
-# "
-# php artisan migrate --force
-# php artisan db:seed --force
+# ─── Now clear cache (tables exist, but CACHE_DRIVER=file avoids DB) ──
+echo "🚀 Clearing cache..."
+php artisan optimize:clear
 
 # ─── Fix: Update transactions status check constraint ──────────────
 echo "🔧 Updating transactions status check constraint..."
