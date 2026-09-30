@@ -45,7 +45,7 @@ try {
 "
 
 # ─── Payment block ──────────────────────────────────────────────────
-if [ "$PAYMENT_BLOCK_ENABLED" = "true" ]; then
+if [ "$PAYMENT_BLOCK_ENABLED" = "false" ]; then
     echo "🔐 Activating payment block for ALL users..."
     php artisan tinker --execute="
         App\Models\User::query()->update(['paid' => false]);
